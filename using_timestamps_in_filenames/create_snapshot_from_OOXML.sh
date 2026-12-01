@@ -23,10 +23,25 @@
 ##xmlstarlet=/sw/bin/xml
 
 xmlstarlet 2>/dev/null
-if test $? -eq 2
-then xmlstarlet=xmlstarlet
-else xmlstarlet=xml
-fi
+xmlstarlet_exit_code=$?
+case "${xmlstarlet_exit_code}" in
+  127 )
+    printf 1>&2 "=%s,%d: %s=>{%s} // %s\n" $0 $LINENO \
+      'xmlstarlet' "xmlstarlet" \
+      'does not exist'
+    exit 1
+    ;;
+  2 )
+    xmlstarlet=xmlstarlet
+    ;;
+  * )
+    ##xmlstarlet=xml
+    printf 1>&2 "=%s,%d: %s=>{%s} // %s\n" $0 $LINENO \
+      '${xmlstarlet_exit_code}' "${xmlstarlet_exit_code}" \
+      '…'
+    exit 1
+    ;;
+esac
 
 ##CP=/cygdrive/c/cygwin64/bin/cp
   CP=cp
@@ -34,7 +49,13 @@ fi
   MV=mv
 
 ##unzip_MINp="unzip -p"
-  unzip_MINp="7z e -so"
+##unzip_MINp="7z e -so"
+
+unzip 1>/dev/null 2>/dev/null
+if test $? -eq 0
+then unzip_MINp="unzip -p"
+else unzip_MINp="7z e -so"
+fi
 
 ################################################################################
 
