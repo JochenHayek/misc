@@ -55,7 +55,7 @@ case $("${PDFINFO}" -help 2>&1) in
   * )
   ##echo 1>&2 "*** $0: *"
   ##pdfinfo_options=' -meta -rawdates'
-    pdfinfo_options=''
+  ##pdfinfo_options=''
     ;;
 
 esac
