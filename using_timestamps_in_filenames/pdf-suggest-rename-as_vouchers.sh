@@ -495,6 +495,36 @@ do
 	 return $return_value;
        }
 
+       sub create_command_line_rename_for_dropscan
+     ##sub func
+       {
+	 my($package,$filename,$line,$proc_name) = caller(0);
+
+	 my(%param) = @_;
+
+	 my($return_value) = 0;
+
+	 # ----------
+
+##	 printf "mv \"%s\" \"%s/%s--%s--%s.%s\" # %20s=>{%s} // %s\n",
+##	   $param{filename},
+##	   $param{dirname} , "999990-000" , $param{ts_YmdHMS} , $param{basename} , "pdf" ,
+##	   $param{n} => $param{v},
+##	   $param{filename},
+##	   ;
+
+	 printf "mv \"%s\" \"%s/%s.%s--___.%s\" # %20s=>{%s} // %s\n",
+	   $param{filename},
+	   $param{dirname} , $param{basename} , $param{ts_YmdHMS} , "pdf" ,
+	   $param{n} => $param{v},
+	   $param{filename},
+	   ;
+
+	 # ----------
+
+	 return $return_value;
+       }
+
     ' \
     -- "-filename=${filename}" |
 
