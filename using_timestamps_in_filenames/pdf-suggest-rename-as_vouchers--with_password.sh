@@ -25,6 +25,8 @@ if false
 then :
 elif test -e  /usr/local/xpdf-tools/bin/pdfinfo
 then  PDFINFO=/usr/local/xpdf-tools/bin/pdfinfo
+elif test -e             /opt/local/bin/pdfinfo
+then             PDFINFO=/opt/local/bin/pdfinfo
 elif test -e                /opt/sw/bin/pdfinfo
 then                PDFINFO=/opt/sw/bin/pdfinfo
 elif test -e                    /sw/bin/pdfinfo
@@ -76,6 +78,7 @@ then :
   if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
   then :
     pdfinfo_options="${pdfinfo_options} -rawdates"
+  ##pdfinfo_options="-rawdates"
   fi
   #
   # CreationDate:   D:20121116141348+01'00'
@@ -287,7 +290,7 @@ do
 
        # <dc:date>2014-07-01T16:45:02+02:00</dc:date>
 
-       # CAVEAT: occurences on the same line are not properly dealt with (we should deal with them in a loop instead of 3 one by one) , e.g.:
+       # CAVEAT: occurences on the same line are not properly dealt with (we should deal with them in a loop instead of 3 one by one), e.g.:
        #   <xmp:CreateDate>2021-02-18T11:23:42+01:00</xmp:CreateDate><xmp:ModifyDate>2021-02-18T11:23:42+01:00</xmp:ModifyDate>
 
        if(   m/ < (?<n>xmp:CreateDate) > (?<v>[^<]*) <\/ (?<n1> \w+ : \w* Date) > /ix 
@@ -488,6 +491,36 @@ do
 	   $param{ts_YmdHM_S} ,
 	   $param{filename} ,
 	   $param{n} => $param{v},
+	   ;
+
+	 # ----------
+
+	 return $return_value;
+       }
+
+       sub create_command_line_rename_for_dropscan
+     ##sub func
+       {
+	 my($package,$filename,$line,$proc_name) = caller(0);
+
+	 my(%param) = @_;
+
+	 my($return_value) = 0;
+
+	 # ----------
+
+##	 printf "mv \"%s\" \"%s/%s--%s--%s.%s\" # %20s=>{%s} // %s\n",
+##	   $param{filename},
+##	   $param{dirname} , "999990-000" , $param{ts_YmdHMS} , $param{basename} , "pdf" ,
+##	   $param{n} => $param{v},
+##	   $param{filename},
+##	   ;
+
+	 printf "mv \"%s\" \"%s/%s.%s--___.%s\" # %20s=>{%s} // %s\n",
+	   $param{filename},
+	   $param{dirname} , $param{basename} , $param{ts_YmdHMS} , "pdf" ,
+	   $param{n} => $param{v},
+	   $param{filename},
 	   ;
 
 	 # ----------
