@@ -63,45 +63,54 @@ echo 1>&2 "*** $0: \${is_pdfinfo_from_poppler}=>{${is_pdfinfo_from_poppler}}"
 
 ################################################################################
 
-is_meta_available=
-"${PDFINFO}" -meta 1> /dev/null 2> /dev/null
-if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
+if true
 then :
-  is_meta_available=yes
-  echo 1>&2 "*** $0: // maybe you want to add on the command line: env pdfinfo_options=' -meta'"
-else :
+  is_meta_available=
+  "${PDFINFO}" -meta 1> /dev/null 2> /dev/null
+  if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
+  then :
+    is_meta_available=yes
+    echo 1>&2 "*** $0: // maybe you want to add on the command line: env pdfinfo_options=' -meta'"
+  else :
+  fi
+  echo 1>&2 "*** $0: \${is_meta_available}=>{${is_meta_available}}"
 fi
-echo 1>&2 "*** $0: \${is_meta_available}=>{${is_meta_available}}"
 
 ################################################################################
 
-is_rawdates_available=
-"${PDFINFO}" -rawdates 1> /dev/null 2> /dev/null
-if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
+if true
 then :
-  is_rawdates_available=yes
-  pdfinfo_options="${pdfinfo_options} -rawdates"
-  #
-  # CreationDate:   D:20121116141348+01'00'
-else :
+  is_rawdates_available=
+  "${PDFINFO}" -rawdates 1> /dev/null 2> /dev/null
+  if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
+  then :
+    is_rawdates_available=yes
+    pdfinfo_options="${pdfinfo_options} -rawdates"
+    #
+    # CreationDate:   D:20121116141348+01'00'
+  else :
+  fi
+  ##echo 1>&2 "*** $0: \${is_rawdates_available}=>{${is_rawdates_available}}"
 fi
-echo 1>&2 "*** $0: \${is_rawdates_available}=>{${is_rawdates_available}}"
 
 ################################################################################
 
-is_isodates_available=
-"${PDFINFO}" -isodates 1> /dev/null 2> /dev/null
-if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
+if true
 then :
-  is_isodates_available=yes
-  pdfinfo_options="${pdfinfo_options} -isodates"
+  is_isodates_available=
+  "${PDFINFO}" -isodates 1> /dev/null 2> /dev/null
+  if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
+  then :
+    is_isodates_available=yes
+    pdfinfo_options="${pdfinfo_options} -isodates"
+    #
+    # CreationDate:   2021-02-18T11:23:42+01:00
+  else :
+  fi
+  echo 1>&2 "*** $0: \${is_isodates_available}=>{${is_isodates_available}}"
   #
-  # CreationDate:   2021-02-18T11:23:42+01:00
-else :
+  # but this script does not yet deal with "-isodates"
 fi
-echo 1>&2 "*** $0: \${is_isodates_available}=>{${is_isodates_available}}"
-#
-# but this script does not yet deal with "-isodates"
 
 ################################################################################
 
@@ -118,21 +127,24 @@ fi
 
 ################################################################################
 
-##for filename in "${@}"
-for filename
-do
+if false
+then :
+  ##for filename in "${@}"
+  for filename
+  do
 
-  test -f "${filename}" || continue
+    test -f "${filename}" || continue
 
-##echo 1>&2 "*** ${filename}	:"
+  ##echo 1>&2 "*** ${filename}	:"
 
-  if "${PDFINFO}" ${pdfinfo_options} "${filename}" | fgrep 'Metadata Stream: yes' >/dev/null
-  then :
-  ##echo 1>&2 "*** $0: // maybe you want to add on the command line: env pdfinfo_options=' -meta'"
-    echo 1>&2 "*** ${filename}	: // maybe you want to add on the command line: env pdfinfo_options=' -meta'"
-  fi
-  
-done
+    if "${PDFINFO}" "${filename}" | fgrep 'Metadata Stream: yes' >/dev/null
+    then :
+      echo 1>&2 ''
+      echo 1>&2 "*** ${filename}	: // maybe you want to add on the command line:	env pdfinfo_options=' -meta'"
+    fi
+
+  done
+fi
 
 ################################################################################
 
@@ -142,7 +154,15 @@ do
 
   test -f "${filename}" || continue
 
+  echo 1>&2 ''
   echo 1>&2 "*** ${filename}	:"
+
+  if "${PDFINFO}" "${filename}" | fgrep 'Metadata Stream: yes' >/dev/null
+  then :
+    echo 1>&2 ''
+    echo 1>&2 "*** ${filename}	: // maybe you want to add on the command line:	env pdfinfo_options=' -meta'"
+    echo 1>&2 ''
+  fi
 
   "${PDFINFO}" ${pdfinfo_options} "${filename}" |
 
