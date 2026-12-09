@@ -14,7 +14,7 @@
 #
 # for finding out, how to call pdfinfo:
 #
-# $ for i in *.pdf; do echo -e "\n*** $i;\n"; pdfinfo -rawdates $i; done^C
+# $ for i in *.pdf; do echo -e "\n*** $i;\n"; pdfinfo -rawdates $i; done
 
 ################################################################################
 
@@ -25,6 +25,8 @@ if false
 then :
 elif test -e  /usr/local/xpdf-tools/bin/pdfinfo
 then  PDFINFO=/usr/local/xpdf-tools/bin/pdfinfo
+elif test -e             /opt/local/bin/pdfinfo
+then             PDFINFO=/opt/local/bin/pdfinfo
 elif test -e                /opt/sw/bin/pdfinfo
 then                PDFINFO=/opt/sw/bin/pdfinfo
 elif test -e                    /sw/bin/pdfinfo
@@ -62,15 +64,16 @@ then :
   ##pdfinfo_options=''
 
   "${PDFINFO}" -meta 1> /dev/null 2> /dev/null
-  if test $? -eq 99             # if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
+  if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
   then :
     pdfinfo_options="${pdfinfo_options} -meta"
   fi
 
   "${PDFINFO}" -rawdates 1> /dev/null 2> /dev/null
-  if test $? -eq 99             # if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
+  if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
   then :
-    pdfinfo_options="${pdfinfo_options} -rawdates"
+  ##pdfinfo_options="${pdfinfo_options} -rawdates"
+    pdfinfo_options="-rawdates"
   fi
   #
   # CreationDate:   D:20121116141348+01'00'
