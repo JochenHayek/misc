@@ -287,7 +287,7 @@ do
 
        # <dc:date>2014-07-01T16:45:02+02:00</dc:date>
 
-       # CAVEAT: occurences on the same line are not properly dealt with (we should deal with them in a loop instead of 3 one by one) , e.g.:
+       # CAVEAT: occurences on the same line are not properly dealt with (we should deal with them in a loop instead of 3 one by one), e.g.:
        #   <xmp:CreateDate>2021-02-18T11:23:42+01:00</xmp:CreateDate><xmp:ModifyDate>2021-02-18T11:23:42+01:00</xmp:ModifyDate>
 
        if(   m/ < (?<n>xmp:CreateDate) > (?<v>[^<]*) <\/ (?<n1> \w+ : \w* Date) > /ix 
