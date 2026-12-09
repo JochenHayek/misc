@@ -11,6 +11,7 @@
 
 # $ env pdfinfo_options=' -rawdates'       ~/bin/pdf-suggest-___.sh *.pdf
 # $ env pdfinfo_options=' -meta -rawdates' ~/bin/pdf-suggest-___.sh *.pdf
+# $ env pdfinfo_options=' -meta'           ~/bin/pdf-suggest-___.sh *.pdf
 #
 # for finding out, how to call pdfinfo:
 #
@@ -40,10 +41,13 @@ else
   exit 1
 fi
 
+################################################################################
+
+is_pdfinfo_from_poppler=
 case $("${PDFINFO}" -help 2>&1) in
 
   *http://poppler.freedesktop.org* )
-  ##echo 1>&2 "*** $0: poppler"
+    is_pdfinfo_from_poppler=yes
   ##pdfinfo_options=' -meta -rawdates'
   ##pdfinfo_options=''
     ;;
@@ -55,6 +59,60 @@ case $("${PDFINFO}" -help 2>&1) in
     ;;
 
 esac
+echo 1>&2 "*** $0: \${is_pdfinfo_from_poppler}=>{${is_pdfinfo_from_poppler}}"
+
+################################################################################
+
+if true
+then :
+  is_meta_available=
+  "${PDFINFO}" -meta 1> /dev/null 2> /dev/null
+  if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
+  then :
+    is_meta_available=yes
+    echo 1>&2 "*** $0: // maybe you want to add on the command line: env pdfinfo_options=' -meta'"
+  else :
+  fi
+  echo 1>&2 "*** $0: \${is_meta_available}=>{${is_meta_available}}"
+fi
+
+################################################################################
+
+if true
+then :
+  is_rawdates_available=
+  "${PDFINFO}" -rawdates 1> /dev/null 2> /dev/null
+  if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
+  then :
+    is_rawdates_available=yes
+    pdfinfo_options="${pdfinfo_options} -rawdates"
+    #
+    # CreationDate:   D:20121116141348+01'00'
+  else :
+  fi
+  ##echo 1>&2 "*** $0: \${is_rawdates_available}=>{${is_rawdates_available}}"
+fi
+
+################################################################################
+
+if true
+then :
+  is_isodates_available=
+  "${PDFINFO}" -isodates 1> /dev/null 2> /dev/null
+  if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
+  then :
+    is_isodates_available=yes
+    pdfinfo_options="${pdfinfo_options} -isodates"
+    #
+    # CreationDate:   2021-02-18T11:23:42+01:00
+  else :
+  fi
+  echo 1>&2 "*** $0: \${is_isodates_available}=>{${is_isodates_available}}"
+  #
+  # but this script does not yet deal with "-isodates"
+fi
+
+################################################################################
 
 ##pdfinfo_options=' -upw volltext@jochen.hayek.name'
 ##pdfinfo_options=' -upw G4sbEUHVjHkcNVbG'
@@ -63,43 +121,32 @@ esac
 
 ################################################################################
 
-if test -z "${pdfinfo_options}"
-then :
-
-  ##pdfinfo_options=''
-
-  "${PDFINFO}" -meta 1> /dev/null 2> /dev/null
-  if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
-  then :
-    pdfinfo_options="${pdfinfo_options} -meta"
-  fi
-
-  "${PDFINFO}" -rawdates 1> /dev/null 2> /dev/null
-  if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
-  then :
-    pdfinfo_options="${pdfinfo_options} -rawdates"
-  ##pdfinfo_options="-rawdates"
-  fi
-  #
-  # CreationDate:   D:20121116141348+01'00'
-
-  # this script does not yet deal with "-isodates"
-
-  ##"${PDFINFO}" -isodates 1> /dev/null 2> /dev/null
-  ##if test $? -eq 99		# if the option is available, 99 gets returned as exit code -- yes, 99 truely means, this option *is* available
-  ##then :
-  ##  pdfinfo_options="${pdfinfo_options} -isodates"
-  ##fi
-  #
-  # CreationDate:   2012-11-16T14:13:48+01
-
+if test -n "$BASH_VERSINFO"
+then shopt -s nullglob
 fi
 
 ################################################################################
 
-if test -n "$BASH_VERSINFO"
-then shopt -s nullglob
+if false
+then :
+  ##for filename in "${@}"
+  for filename
+  do
+
+    test -f "${filename}" || continue
+
+  ##echo 1>&2 "*** ${filename}	:"
+
+    if "${PDFINFO}" "${filename}" | fgrep 'Metadata Stream: yes' >/dev/null
+    then :
+      echo 1>&2 ''
+      echo 1>&2 "*** ${filename}	: // maybe you want to add on the command line:	env pdfinfo_options=' -meta'"
+    fi
+
+  done
 fi
+
+################################################################################
 
 ##for filename in "${@}"
 for filename
@@ -107,10 +154,16 @@ do
 
   test -f "${filename}" || continue
 
-  echo "*** ${filename}:"
+  echo 1>&2 ''
+  echo 1>&2 "*** ${filename}	:"
 
-##"${PDFINFO}" -meta -rawdates    "${filename}" |
-##"${PDFINFO}" -meta 	          "${filename}" |
+  if "${PDFINFO}" "${filename}" | fgrep 'Metadata Stream: yes' >/dev/null
+  then :
+    echo 1>&2 ''
+    echo 1>&2 "*** ${filename}	: // maybe you want to add on the command line:	env pdfinfo_options=' -meta'"
+    echo 1>&2 ''
+  fi
+
   "${PDFINFO}" ${pdfinfo_options} "${filename}" |
 
 ##tee bla |
@@ -134,7 +187,13 @@ do
        my($dirname)  = dirname($filename);
        chomp;
 
-       # "pdfinfo -rawdates" delivers this:
+       # "pdfinfo -isodates" delivers this:
+       #
+       # CreationDate:   2021-02-18T11:23:42+01:00
+       #
+       # but this script does not yet deal with "-isodates" yet.
+
+       # "pdfinfo -rawdates" delivers this (really???):
        #
        # CreationDate:   2021-02-18T11:23:42+01:00
 
@@ -220,7 +279,7 @@ do
 	     );
 	 }
 
-       # "pdfinfo -meta" (w/o -rawdates) delivers this:
+       # "pdfinfo" w/o -rawdates delivers this:
        #
        # CreationDate:   Thu Dec 18 09:10:04 2014
        # CreationDate:   Mon Jun  3 07:04:56 2019
@@ -252,7 +311,7 @@ do
 	     );
 	 }
 
-       # "pdfinfo -meta -rawdates" delivers this:
+       # "pdfinfo -rawdates" delivers this:
        #
        # CAVEAT: using single quote within a single-quoted shell string.
        #
