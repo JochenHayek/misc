@@ -11,7 +11,7 @@
 
 # "DIR ..." means, this script may get applied to multiple directories.
 
-# 
+# remove timestamped files with identical content!
 
 ################################################################################
 
