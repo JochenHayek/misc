@@ -1,9 +1,17 @@
 :
 #! /bin/sh
 
-# git-servers/github.com/JochenHayek/misc/using_timestamps_in_filenames/purge_snapshots.sh
+# source:
+#
+#	git-servers/github.com/JochenHayek/misc/using_timestamps_in_filenames/purge_snapshots.sh
 
-# $ ~/bin/purge_snapshots.sh DIR ...
+# command line:
+#
+#	$ ~/bin/purge_snapshots.sh DIR ...
+
+# "DIR ..." means, this script may get applied to multiple directories.
+
+# 
 
 ################################################################################
 
