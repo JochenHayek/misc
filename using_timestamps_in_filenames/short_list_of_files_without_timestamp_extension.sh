@@ -11,7 +11,7 @@
 
 # CAVEAT:
 #
-# does not work for "DOT files".
+#	does not work for "DOT files".
 
 ################################################################################
 
