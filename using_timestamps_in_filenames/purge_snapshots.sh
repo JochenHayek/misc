@@ -9,9 +9,11 @@
 #
 #	$ ~/bin/purge_snapshots.sh DIR ...
 
-# "DIR ..." means, this script may get applied to multiple directories.
-
-# remove timestamped files with identical content!
+# explanation:
+#
+#	"DIR ..." means, this script may get applied to multiple directories.
+#
+#	remove timestamped files with identical content!
 
 ################################################################################
 
