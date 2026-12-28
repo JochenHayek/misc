@@ -1,3 +1,7 @@
+#! /opt/local/bin/perl
+
+#	the above perl is provided by MacPorts
+
 #! /usr/bin/perl
 
 # usage:
