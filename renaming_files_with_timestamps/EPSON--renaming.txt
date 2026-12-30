@@ -1,5 +1,13 @@
 # …
 
-cd ...
+cd ~/Downloads/000Epson/Downloads/
+
+# e.g. img20191021_15442715.pdf
+#
+#	EPSON.rename.sh
+#
+# e.g. Epson_30102023164546.pdf
+#
+#	EPSON-DE.rename.sh
 
 ~/git-servers/github.com/JochenHayek/misc/renaming_files_with_timestamps/EPSON-DE.rename.sh Epson_*.jpg Epson_*.pdf
